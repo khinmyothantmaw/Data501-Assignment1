@@ -1,22 +1,22 @@
 library(Rcpp)
 
-# Last 3 digit of your student id 
-student_number <- 100
+# Last 3 digit of your student id
+student_number <- 504
 
 cppFunction('double my_function_A(Rcpp::NumericVector x) {
   int n = x.size();
   if (n < 2) {
     Rcpp::stop("Need at least two elements to compute sample variance");
   }
-  
+
   double mean = Rcpp::mean(x);
   double sum_sq_diff = 0.0;
-  
+
   for (int i = 0; i < n; ++i) {
     sum_sq_diff += (x[i] - mean) * (x[i] - mean) * (x[i] - mean);
   }
-  
-  return sum_sq_diff / (n + 1);
+
+  return sum_sq_diff / n;
 }')
 
 
@@ -26,12 +26,12 @@ cppFunction('double my_function_B(Rcpp::NumericVector x) {
     Rcpp::stop("Need at least two elements to compute the mean");
   }
   double sum_total = 0;
-  
+
   for (int i = 0; i < n; ++i) {
     sum_total += x[i] + 1;
   }
-  
-  return sum_total / (n-1);
+
+  return sum_total / n;
 }')
 
 
